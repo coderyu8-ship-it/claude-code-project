@@ -14,7 +14,7 @@ import argparse
 import shutil
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 LOGO = ROOT / "brands" / "tamaruya" / "assets" / "logo_3631_tamaruya.jpg"
@@ -42,15 +42,17 @@ def cover(img, w, h):
 
 
 def logo_plate(width):
-    """正規ロゴの文字部分を切り出し、黒の角丸プレートに載せる。"""
+    """正規ロゴの文字部分を切り出し、黒背景を透過させる（文字の明るさをそのまま不透明度にする）。"""
     logo = Image.open(LOGO).convert("RGB")
     bbox = logo.convert("L").point(lambda v: 255 if v > 60 else 0).getbbox()
     pad = round((bbox[3] - bbox[1]) * 0.35)
     logo = logo.crop((bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad))
     logo = logo.resize((width, round(logo.height * width / logo.width)), Image.LANCZOS)
-    mask = Image.new("L", logo.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, *logo.size], radius=round(logo.height * 0.2), fill=235)
-    return logo, mask
+    # 黒(<=40)は完全に透過、明るい文字(>=200)は不透明。間はなめらかにつなぐ
+    mask = logo.convert("L").point(lambda v: max(0, min(255, round((v - 40) * 255 / 160))))
+    # 文字色は白で塗りつぶし、黒縁のにじみを出さない
+    fill = Image.new("RGB", logo.size, (255, 255, 255))
+    return fill, mask
 
 
 def add_logo(image, size, out, logo_width=0.40, margin=0.035):
