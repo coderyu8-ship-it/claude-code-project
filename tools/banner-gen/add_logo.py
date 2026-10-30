@@ -2,7 +2,10 @@
 
 ロゴは AI に描かせず、必ずこのスクリプトで正規データを貼る（ESTD.1582 の誤記を防ぐ）。
 
-  # Downloads にある最新の Gemini 画像を raw/ に移す
+  # Gemini の画像をユーザーにコピーしてもらい、クリップボードから raw/ に保存する（推奨）
+  py -3.12 tools/banner-gen/add_logo.py clip --out output/tamaruya/20261030/raw/c3_text_1x1.png
+
+  # Downloads にある最新の Gemini 画像を raw/ に移す（Claude からのダウンロードは止まることがある）
   py -3.12 tools/banner-gen/add_logo.py pull --raw output/tamaruya/20261029/raw --name c2_text_1x1.jpg
 
   # ロゴを重ねて書き出す
@@ -14,7 +17,7 @@ import argparse
 import shutil
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageGrab
 
 ROOT = Path(__file__).resolve().parents[2]
 LOGO = ROOT / "brands" / "tamaruya" / "assets" / "logo_3631_tamaruya.jpg"
@@ -32,6 +35,17 @@ def pull(raw, name):
     dest = raw / (name or files[-1].name)
     shutil.move(str(files[-1]), dest)
     return dest
+
+
+def clip(out):
+    """クリップボードの画像を保存する（Gemini の「画像をコピー」はユーザーに押してもらう）。"""
+    img = ImageGrab.grabclipboard()
+    if not isinstance(img, Image.Image):
+        raise SystemExit("クリップボードに画像がありません（Gemini で画像をコピーしてもらう）")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(out, "PNG")
+    return out
 
 
 def cover(img, w, h):
@@ -55,14 +69,20 @@ def logo_plate(width):
     return fill, mask
 
 
-def add_logo(image, size, out, logo_width=0.40, margin=0.035):
+def add_logo(image, size, out, logo_width=0.40, margin=0.035, plate_alpha=0.80):
     w, h = SIZES[size]
     base = cover(Image.open(image).convert("RGB"), w, h)
     # 9:16 は下14%を UI に隠れる領域として避ける
     safe = round(h * 0.14) if size == "9x16" else 0
     logo, mask = logo_plate(round(w * logo_width))
     m = round(w * margin)
-    base.paste(logo, (m, h - safe - m - logo.height), mask)
+    x, y = m, h - safe - m - logo.height
+    # ロゴの背後に半透明の黒い角丸プレートを敷く（透明度 = 1 - plate_alpha）
+    if plate_alpha > 0:
+        plate = Image.new("L", logo.size, 0)
+        ImageDraw.Draw(plate).rounded_rectangle([0, 0, *logo.size], radius=round(logo.height * 0.2), fill=round(255 * plate_alpha))
+        base.paste((0, 0, 0), (x, y, x + logo.width, y + logo.height), plate)
+    base.paste(logo, (x, y), mask)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     base.save(out, "PNG")
@@ -75,16 +95,21 @@ def main():
     s = sub.add_parser("pull")
     s.add_argument("--raw", required=True)
     s.add_argument("--name")
+    s = sub.add_parser("clip")
+    s.add_argument("--out", required=True)
     s = sub.add_parser("logo")
     s.add_argument("--image", required=True)
     s.add_argument("--size", choices=SIZES, default="1x1")
     s.add_argument("--out", required=True)
     s.add_argument("--logo-width", type=float, default=0.40, help="画像幅に対するロゴ幅の比率")
+    s.add_argument("--plate-alpha", type=float, default=0.80, help="ロゴ背後の黒プレートの不透明度（0で無し）")
     a = p.parse_args()
     if a.cmd == "pull":
         print(pull(a.raw, a.name))
+    elif a.cmd == "clip":
+        print(clip(a.out))
     else:
-        print(add_logo(a.image, a.size, a.out, a.logo_width))
+        print(add_logo(a.image, a.size, a.out, a.logo_width, plate_alpha=a.plate_alpha))
 
 
 if __name__ == "__main__":
