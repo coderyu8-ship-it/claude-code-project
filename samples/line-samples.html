@@ -1,0 +1,150 @@
+<title>公式LINE 制作サンプル</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 見込み客に見せる制作実績
+   IDEA 実機のスマホで公式LINEを触ってもらうショールーム
+   PICTURE 実寸に近いスマホ画面。配信日を切り替えると吹き出しとリッチメニューが動く
+   COLOUR 白地、墨色の文字、サンプルごとの主色（健康食品=深緑と鬱金色、サロン=珊瑚と海色）
+   TYPE M PLUS 1p 800 + M PLUS 1p
+   LAYOUT PC: 左にスマホ、右に設計の解説と配信の流れ。スマホ: 見出し→スマホ→解説 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121413);--ink:light-dark(#1b1d1c,#eceeed);--sub:light-dark(#5b605d,#a8ada9);--line:light-dark(#e3e6e4,#2b2f2d);--panel:light-dark(#f5f7f6,#1b1e1c);--chat:light-dark(#dfe9ef,#1d2a31);--a:#1f6b3a;--a2:#e0a020;--soft:light-dark(#e6f2ea,#17301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body.salon{--a:#d0574a;--a2:#127c8f;--soft:light-dark(#fbe9e6,#3a1d1a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lead{color:var(--sub);margin:0 0 22px;max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--a);border-color:var(--a);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.phone{position:sticky;top:16px;border:10px solid #1b1d1c;border-radius:38px;background:var(--chat);height:700px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 0 #000}
+.status{display:flex;justify-content:space-between;font-size:13px;padding:6px 18px 2px;background:var(--bg)}
+.head{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.icon{width:34px;height:34px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.head b{font-size:15px;display:block;line-height:1.2}.head small{font-size:12px;color:var(--sub)}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.day{align-self:center;font-size:12px;background:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink);padding:2px 10px;border-radius:999px}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row .icon{width:28px;height:28px;font-size:12px}
+.bub{background:var(--bg);border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:14px;line-height:1.55;max-width:250px;white-space:pre-line}
+.card{background:var(--bg);border-radius:14px;overflow:hidden;width:230px;font-size:13px}
+.card .img{height:96px;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,var(--a2)));color:#fff;display:flex;align-items:flex-end;padding:10px;font-weight:800;font-size:16px}
+.card p{margin:8px 12px}.card .btn{display:block;text-align:center;border-top:1px solid var(--line);padding:9px;color:var(--a2);font-weight:700}
+.time{font-size:11px;color:var(--sub)}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border-top:1px solid var(--line)}
+.menu div{background:var(--bg);font-size:12px;font-weight:700;text-align:center;padding:12px 4px;line-height:1.3}
+.menu div i{display:block;font-style:normal;width:22px;height:22px;margin:0 auto 4px;border-radius:7px;background:var(--soft);border:2px solid var(--a)}
+.menu .big{grid-column:span 3;background:var(--a);color:#fff;font-size:14px;padding:12px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.step{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:44px;text-align:left}
+.step small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.step[aria-pressed=true]{border-color:var(--a);background:var(--soft)}
+h2{font-size:24px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:26px 0 10px}
+.who{color:var(--sub);margin:0 0 18px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;counter-reset:f}
+.flow div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;position:relative;background:var(--panel)}
+.flow div b{display:block;color:var(--a);font-size:13px}
+.intent{border-left:4px solid var(--a);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;font-size:15px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ba div{border-radius:12px;padding:12px 14px;font-size:15px}
+.ng{background:light-dark(#fdeeee,#341b1b);border:1.5px solid light-dark(#efb7b7,#6e3434)}
+.ok{background:var(--soft);border:1.5px solid var(--a)}
+.ba b{display:block;font-size:13px;margin-bottom:4px}
+.ba small{display:block;color:var(--sub);font-size:13px;margin-top:6px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.kpi b{display:block;font-size:13px;color:var(--a)}
+.note{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:40px;padding-top:14px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.phone{position:relative;top:0;max-width:360px;width:100%;margin:0 auto;height:640px}}
+@media(max-width:480px){.ba{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>公式LINE 制作サンプル</h1>
+  <p class="lead">友だち追加から購入・予約までの流れを、実際の画面に近い形で再現しました。配信日のボタンを押すと、スマホの中身が切り替わります。</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-food" data-k="food" aria-selected="true">健康食品の通販</button>
+    <button class="tab" role="tab" id="t-salon" data-k="salon" aria-selected="false">美容サロン</button>
+  </div>
+  <div class="grid">
+    <div class="phone" aria-label="公式LINEの画面サンプル">
+      <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+      <div class="head"><div class="icon" id="pIcon"></div><div><b id="pName"></b><small>公式アカウント</small></div></div>
+      <div class="msgs" id="msgs"></div>
+      <div class="menu" id="menu"></div>
+    </div>
+    <div>
+      <h2 id="sTitle"></h2>
+      <p class="who" id="sWho"></p>
+      <div class="steps" id="steps"></div>
+      <div class="intent" id="intent"></div>
+      <h3>友だち追加から成約までの流れ</h3>
+      <div class="flow" id="flow"></div>
+      <h3>薬機法・景表法に配慮した言い換え</h3>
+      <div id="ba"></div>
+      <h3>改善のために追う数字</h3>
+      <div class="kpi" id="kpi"></div>
+    </div>
+  </div>
+  <p class="note">掲載している事業者名・商品名・価格・配信文は、すべて説明用の架空のサンプルです。実在の事業者とは関係ありません。制作：U-ライティング</p>
+</div></div>
+
+<script>
+{
+const D={
+food:{name:"島草本舎（架空）",ic:"島",title:"沖縄素材の健康茶を売る通販",
+who:"想定：沖縄産の野草茶を自社ECで販売。Instagram広告から友だち追加を集め、7日間で初回購入につなげる。",
+menu:[["big","初回限定 お試しセットを見る"],["","商品一覧"],["","飲み方ガイド"],["","つくり手の話"],["","定期便の変更"],["","よくある質問"],["","お問い合わせ"]],
+flow:[["入口","Instagram広告"],["友だち追加","飲み方ガイドを受け取る"],["1日目","つくり手の話で信頼"],["3日目","飲み方の提案"],["7日目","お試しセットの案内"],["購入後","リピートの案内"]],
+steps:[
+{d:"0日目",s:"友だち追加直後",why:"広告で約束した「飲み方ガイド」をすぐ渡す。最初の1通では売り込まない。",m:[["b","友だち追加ありがとうございます。\n島草本舎です。\n\nお約束の「野草茶の飲み方ガイド」をお届けします。"],["c","野草茶の飲み方ガイド","朝・食後・寝る前。暮らしの場面ごとの淹れ方をまとめました。","ガイドを読む"]]},
+{d:"1日目",s:"信頼をつくる",why:"効果を言えない商品は、つくり手と素材の話で「選ぶ理由」をつくる。",m:[["b","やんばるの畑で、朝露が乾く前に摘んでいます。\n\n摘んだその日のうちに乾燥させるので、袋を開けた瞬間に草の香りが立ちます。"],["c","つくり手の話","祖母の代から続く畑のこと","続きを読む"]]},
+{d:"3日目",s:"使う場面を描く",why:"「体に良い」ではなく、飲んでいる暮らしの場面を具体的に見せる。",m:[["b","夕食のあと、甘いものの代わりに一杯。\n\n「寝る前の楽しみが一つ増えた」という声をいただきます。\n※個人の感想です"],["b","あたたかいままでも、冷やしてもおいしく飲めます。"]]},
+{d:"7日目",s:"購入の案内",why:"十分に関係ができてから、期限つきのお試しを一度だけ案内する。",m:[["b","ガイドをお読みいただいた方へ。\n初回限定のお試しセットをご用意しました。"],["c","お試し3種セット","1,980円（税込・送料込）\n12月20日までのご案内です","セットを見る"]]}
+],
+intent:"",
+ba:[["血糖値の上昇を抑えるお茶","食事の時間がちょっと楽しみになる、食後の一杯","一般の健康食品では、体の機能への効果は表示できない"],["飲むだけで痩せる","甘いものの代わりに選ばれている、香りの良いお茶","効果の保証は優良誤認のおそれ"]],
+kpi:[["友だち追加の単価","広告費 ÷ 追加数"],["ガイドの開封率","1通目の反応"],["7日目のクリック率","お試しへの関心"],["初回購入率","追加数のうち購入した割合"]]},
+salon:{name:"サロン・アオサ（架空）",ic:"ア",title:"フェイシャルエステの予約を増やす",
+who:"想定：那覇市のフェイシャル専門サロン。Instagram広告とホットペッパー経由の新規客を、LINEで初回予約と再来店につなげる。",
+menu:[["big","空き状況を見て予約する"],["","メニューと料金"],["","はじめての方へ"],["","スタッフ紹介"],["","アクセス"],["","肌の相談（チャット）"],["","クーポン"]],
+flow:[["入口","Instagram広告・紹介"],["友だち追加","肌のお悩み診断"],["診断直後","おすすめメニュー"],["2日目","施術の流れ"],["5日目","初回予約の案内"],["来店後","次回の予約"]],
+steps:[
+{d:"0日目",s:"友だち追加直後",why:"3問の選択式で悩みを聞き、答えに合わせて次の配信を分ける。",m:[["b","友だち追加ありがとうございます。\nサロン・アオサです。\n\nいちばん気になる肌のお悩みを教えてください。"],["c","肌のお悩み診断","乾燥／ごわつき／毛穴の目立ち／くすみ","診断をはじめる（3問）"]]},
+{d:"診断直後",s:"悩みに合わせた提案",why:"答えた悩みに合わせて、メニューを1つだけ提案する。選択肢を増やすと迷わせる。",m:[["b","「ごわつき」を選んだ方へ。\n\n角質ケアと保湿を組み合わせたコースがおすすめです。"],["c","うるおい角質ケア 60分","お手入れ後の、つるんとした手触りを体感してください","メニューを見る"]]},
+{d:"2日目",s:"不安を取りのぞく",why:"初めての来店で不安な点（勧誘・流れ・服装）に先回りして答える。",m:[["b","はじめての方からよくいただくご質問です。\n\n・無理な回数券のおすすめはしません\n・メイクのまま来店OK、お帰り前のメイク直しスペースあり\n・お着替えはこちらで用意しています"]]},
+{d:"5日目",s:"初回予約の案内",why:"空き枠を具体的に見せると、予約の行動に移りやすい。",m:[["b","今週末、初回の方向けの枠に空きがあります。"],["c","初回限定 6,600円","通常9,900円\n12月14日（土）10:00／13:00","この枠で予約する"]]}
+],
+ba:[["1回でシミが消える","くすみが気になる肌を、明るい印象に整えるケア","効果の保証やシミへの作用をうたう表現は避ける"],["絶対に効果が出る小顔施術","すっきりとした印象をめざすフェイスラインケア","「絶対」は景表法上の優良誤認のおそれ"]],
+kpi:[["診断の回答率","追加者のうち回答した割合"],["予約ボタンのクリック率","5日目の反応"],["初回予約率","追加数のうち予約した割合"],["次回予約率","来店後の再来店"]]}
+};
+let k="food",st=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+  const x=D[k],s=x.steps[st];
+  document.body.className=k==="salon"?"salon":"";
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k===k));
+  $("pIcon").textContent=x.ic;$("pName").textContent=x.name;
+  $("sTitle").textContent=x.title;$("sWho").textContent=x.who;
+  $("menu").innerHTML=x.menu.map(([c,t])=>c?`<div class="big">${esc(t)}</div>`:`<div><i></i>${esc(t)}</div>`).join("");
+  $("steps").innerHTML=x.steps.map((p,i)=>`<button class="step" data-i="${i}" aria-pressed="${i===st}">${esc(p.d)}<small>${esc(p.s)}</small></button>`).join("");
+  $("msgs").innerHTML=`<div class="day">${esc(s.d)}</div>`+s.m.map(m=>m[0]==="b"
+    ?`<div class="row"><div class="icon">${esc(x.ic)}</div><div class="bub">${esc(m[1])}</div><span class="time">10:00</span></div>`
+    :`<div class="row"><div class="icon">${esc(x.ic)}</div><div class="card"><div class="img">${esc(m[1])}</div><p>${esc(m[2]).replace(/\n/g,"<br>")}</p><span class="btn">${esc(m[3])}</span></div></div>`).join("");
+  $("intent").innerHTML=`<b>${esc(s.d)}の狙い：</b>${esc(s.why)}`;
+  $("flow").innerHTML=x.flow.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+  $("ba").innerHTML=x.ba.map(([n,o,w])=>`<div class="ba" style="margin-bottom:10px"><div class="ng"><b>避けたい表現</b>${esc(n)}</div><div class="ok"><b>言い換え</b>${esc(o)}<small>${esc(w)}</small></div></div>`).join("");
+  $("kpi").innerHTML=x.kpi.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;k=t.dataset.k;st=0;render()});
+$("steps").addEventListener("click",e=>{const b=e.target.closest(".step");if(!b)return;st=+b.dataset.i;render()});
+render();
+}
+</script>
