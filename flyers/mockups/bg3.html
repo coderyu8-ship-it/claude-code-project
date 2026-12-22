@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:794px;height:1123px;background:#F4F1EA;color:#1B2A4A;font-family:'Noto Sans JP',sans-serif;position:relative;overflow:hidden}
+.paper{position:absolute;left:46px;top:40px;width:702px;height:640px;background:#fff;box-shadow:0 18px 40px rgba(27,42,74,.18);transform:rotate(-1.2deg);background-image:repeating-linear-gradient(#fff 0 47px,#e6ebf3 47px 48px);padding:40px 48px}
+.tag{position:absolute;top:-18px;left:40px;background:#1B2A4A;color:#fff;font-size:13px;letter-spacing:.25em;padding:6px 14px}
+.catch{font-family:'Noto Serif JP',serif;font-weight:900;font-size:56px;line-height:1.3}
+.cause{font-size:22px;font-weight:700;margin-top:10px;color:#3a4766}.draft{margin-top:20px;position:relative;height:300px}
+.w1{position:absolute;left:10px;top:20px;font-size:54px;font-weight:900;color:#8b93a6}
+.w2{position:absolute;white-space:nowrap;left:70px;top:172px;font-size:56px;font-weight:900}
+.pen{font-family:'Yomogi',cursive;color:#D0312D;position:absolute;font-size:24px}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.pen-tool{position:absolute;right:-70px;top:250px;width:330px;height:28px;background:linear-gradient(90deg,#c22,#e33 80%,#222 80% 86%,#ddd 86%);border-radius:4px 14px 14px 4px;transform:rotate(-32deg);box-shadow:0 10px 18px rgba(0,0,0,.25)}
+.result{position:absolute;left:96px;right:66px;top:607px;background:#1B2A4A;color:#fff;padding:18px 32px;box-shadow:0 14px 30px rgba(27,42,74,.35);z-index:5}
+.r1{display:flex;align-items:center;gap:12px}
+.rl{font-size:18px;line-height:1.6;color:#dfe4ee}
+.r1 strong{font-family:'Noto Serif JP',serif;font-size:84px;color:#F5C518;line-height:1;margin-left:auto}
+.r1 span{font-size:18px;font-weight:700}
+.r2{font-size:13px;color:#cfd6e4;margin-top:8px;border-top:1px solid #3c4c6e;padding-top:8px}
+.ctag{position:absolute;left:96px;top:574px;background:#D0312D;color:#fff;font-size:16px;font-weight:700;padding:6px 16px;z-index:6}.r2out{position:absolute;left:96px;right:66px;top:746px;font-size:15px;font-weight:700;color:#1B2A4A}.lower{position:absolute;left:60px;right:60px;top:812px}
+.lower b{font-size:22px;display:block}
+.lower p{font-size:16px;line-height:1.9;margin-top:8px;color:#3a4766}
+.foot{position:absolute;left:0;right:0;bottom:0;height:170px;background:#1B2A4A;color:#fff;display:flex;align-items:center;padding:0 48px;gap:18px}
+.photo{width:104px;height:104px;border-radius:50%;background:#5b6b8a;display:flex;align-items:center;justify-content:center;font-size:12px;color:#cfd6e4;flex:none}
+.nm{font-size:12px;color:#cfd6e4}.nm b{display:block;font-size:20px;color:#fff;margin-top:4px;white-space:nowrap}
+.cta{margin-left:auto;text-align:right}.cta .big{font-size:17px;font-weight:900;color:#F5C518;white-space:nowrap}.cta .s{font-size:12px;margin-top:6px;color:#cfd6e4}
+.contact{margin-top:10px;width:230px;height:38px;border:1px dashed #F5C518;font-size:11px;color:#F5C518;display:flex;align-items:center;justify-content:center;margin-left:auto}
+.blk .lb{font-size:16px;font-weight:700;color:#dfe4ee;margin-bottom:2px}.blk .num{font-family:"Noto Serif JP",serif;font-weight:900;font-size:60px;line-height:1;white-space:nowrap;color:#fff}.blk .num.y{color:#F5C518}.blk .num small{font-family:"Noto Sans JP";font-size:20px;font-weight:700;margin:0 2px}.blk .num.y small{color:#fff;margin-left:6px}.result{padding:20px 30px!important}.arr{font-size:44px;color:#F5C518;font-weight:700;margin:34px 8px 0 auto}.bgl{position:absolute;inset:0;overflow:hidden}.desk{position:absolute;inset:0;background:repeating-linear-gradient(92deg,#7a5434 0 14px,#83593a 14px 22px,#6f4a2d 22px 40px,#8a6141 40px 52px);filter:saturate(.9)}.desk:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 40% 35%,rgba(255,240,210,.25),rgba(0,0,0,.35))}
+.cup{position:absolute;right:-40px;top:640px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#3b2416 0 52%,#f2ede4 53% 70%,#ddd6ca 71%);box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.pc{position:absolute;left:-120px;top:720px;width:240px;height:170px;background:#b9bec6;border-radius:10px;transform:rotate(14deg);box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.note{position:absolute;left:-60px;top:-30px;width:180px;height:140px;background:#f3d36b;transform:rotate(-12deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.lower{background:#fff;padding:16px 20px;margin-left:-20px;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(.6deg);width:520px}.r2out{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.6)}</style></head><body><div class="bgl"><div class="desk"></div><div class="cup"></div><div class="pc"></div><div class="note"></div></div>
+<div class="paper"><div class="tag">U-WRITING</div>
+<div class="catch">その言葉で、<br>売れていますか？</div><div class="cause">原因は「伝え方」かもしれません。</div>
+<div class="draft"><div class="w1">冷え性改善</div><div class="w2">座るだけの健康法</div>
+<svg width="600" height="300">
+<path d="M0 62 C 90 48, 200 78, 300 58" stroke="#D0312D" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M4 76 C 110 66, 210 90, 296 72" stroke="#D0312D" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M60 175 C 50 130, 560 120, 560 210 C 560 290, 60 300, 50 215 C 46 185, 80 165, 120 160" stroke="#D0312D" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M120 92 C 125 115, 118 135, 125 152" stroke="#D0312D" stroke-width="4" fill="none"/>
+<path d="M113 140 L125 156 L138 141" stroke="#D0312D" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg><div class="pen" style="left:330px;top:40px">薬機法NG！</div></div>
+<div class="pen-tool"></div></div>
+<div class="ctag">健康グッズのクラウドファンディング事例</div><div class="result"><div class="r1"><div class="blk"><div class="lb">公開3日</div><div class="num"><small>約</small>50万円</div></div><div class="arr">→</div><div class="blk" style="margin-left:0"><div class="lb">最終</div><div class="num y">200万円<small>超え</small></div></div></div>
+</div><div class="r2out">健康・美容に限らず、どんな業界のWebページ・LINE・チラシなども対応可。</div>
+<div class="lower"><b>言えない言葉を、売れる言葉に。</b><p>AIでは出せない、あなたの商品にしかない魅力。<br>お客さんの心が動くのは、それが伝わったとき</p></div>
+<div class="foot"><div class="photo">顔写真</div><div class="nm">売れる言葉と企画をつくる専門家<b>U-ライティング　上原龍之介</b></div>
+<div class="cta"><div class="big">改善ポイントの初回相談は無料。</div><div class="s">今のチラシやページを見せるだけ。<br>連絡先へご連絡ください。</div><div class="contact">連絡先（後で追加）</div></div></div>
+</body></html>
