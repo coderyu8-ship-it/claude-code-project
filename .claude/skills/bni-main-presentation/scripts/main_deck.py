@@ -179,19 +179,21 @@ class Deck:
         for d, (x, y, w, h) in zip(items, boxes):
             self.text(s, L, y + .05, x - L - .2, .4, d["name"], size=18 if n == 3 else 22, color=d.get("color", GRAY), spacing=1)
             self.text(s, L, y + .5, x - L - .2, h - .55, d["lines"], size=27 if n == 3 else 22, color=TEAL if n == 3 else INK, spacing=1.25)
+            if (x, y, w, h) != boxes[-1]:
+                self.box(s, L, y + h + .075, x - L - .2, .012, LINE)
         return s
 
     def table(self, title, items, mark, note=None):
-        """items: [(名前の行リスト, 説明の行リスト)] 最大7列。7列なら1行6文字まで"""
+        """2列の表。items: [(名前, 説明)] 最大7行"""
         s = self._slide("plain", title, mark)
-        n = len(items)
-        w = (9.4 - .07 * (n - 1)) / n
+        step = 4.025 / len(items)
         for i, (a, b) in enumerate(items):
-            x = .3 + i * (w + .07)
-            self.box(s, x, 1.3, w, 1.2, TEAL, lines=a, size=14 if n > 5 else 18, color=WHITE, spacing=1.15)
-            self.box(s, x, 2.5, w, 2.2, WHITE, LINE, b, size=14.5 if n > 5 else 18, spacing=1.45)
+            y = 1.08 + i * step
+            self.box(s, L, y, 3.1, step - .035, TEAL, lines=a, size=18, color=WHITE, spacing=1)
+            self.box(s, L + 3.1, y, W - 3.1, step - .035, WHITE, LINE)
+            self.text(s, L + 3.32, y, W - 3.4, step - .035, b, size=20, spacing=1)
         if note:
-            self.text(s, L, 4.82, 8.6, .3, note, size=12, color=GRAY, bold=False, spacing=1)
+            self.text(s, L, 5.17, 8.6, .25, note, size=12, color=GRAY, bold=False, spacing=1)
         return s
 
     def text_image(self, title, lines, mark, image=None, label=None, size=27, color=INK, sizes=None):
@@ -209,33 +211,51 @@ class Deck:
         self.text(s, L, 4.15, 9, .9, big, size=30, color=WHITE, spacing=1)
         return s
 
-    def flow(self, title, steps, mark, issues=None, fixes=None, goal=None, message=None):
-        """steps: 流れ。issues/fixes: 各工程の課題と直した点（行リスト、無い工程は None）。
-        goal: fixes がある時、最後の工程の下に置く言葉。message: 下部のひと言"""
+    def flow(self, title, steps, mark, issues, fixes=None, heat=None, message=None):
+        """左端に行見出しが付くフローチャート（4工程）。
+        issues/fixes: 工程ごとの課題と修正ポイント（行リスト）。heat: 見込み客の気持ち（低→高の順）。
+        message: 課題だけの時に、下部へ置くひと言"""
         s = self._slide("plain", title, mark)
-        n = len(steps)
-        gap = .37
-        w = (W - gap * (n - 1)) / n
+        n, w, step = len(steps), 1.83, 2.0
+        rows = [("媒体", 1.1, .55), ("課題", 1.71, .72), (["修正", "ポイント"], 2.49, 1.2), (["見込み客", "の熱量"], 3.75, 1.3)]
+        if not fixes:
+            rows = [("媒体", 1.25, .8), ("課題", 2.12, 1.7)]
+        elif not heat:
+            rows = rows[:3]
+        for name, y, h in rows:
+            self.box(s, L, y, .82, h, GRAY, lines=name, size=16 if isinstance(name, str) else 13, color=WHITE, spacing=1.15)
         for i, a in enumerate(steps):
-            x = L + i * (w + gap)
-            self.box(s, x, 1.25, w, .8, OR if i == n - 1 else TEAL, lines=a, size=19, color=WHITE, spacing=1.1)
-            if i < n - 1:
-                self.arrow(s, x + w + .065, 1.55)
-            issue = (issues or [None] * n)[i]
-            fix = (fixes or [None] * n)[i]
+            x, last = 1.545 + i * step, i == n - 1
+            _, y, h = rows[0]
+            self.box(s, x, y, w, h, OR if last else TEAL, lines=a, size=18, color=WHITE, spacing=1)
+            if not last:
+                self.arrow(s, x + w - .005, y + h / 2 - .075, .18)
+            _, y, h = rows[1]
+            self.box(s, x, y, w, h, WHITE, LINE, issues[i], size=14 if fixes else 19,
+                     color=GRAY if fixes else OR if last else INK, spacing=1.15 if fixes else 1.3)
             if fixes:
-                if issue:
-                    self.box(s, x, 2.05, w, .85, WHITE, LINE, issue, size=14, color=GRAY, spacing=1.2)
-                if fix:
-                    self.arrow(s, x + w / 2 - .15, 2.98, .28, down=True)
-                    self.box(s, x, 3.27, w, 1.6, BEIGE, lines=fix, size=18, spacing=1.3)
-                    self.box(s, x, 3.27, w, .05, OR)
-                if goal and i == n - 1:
-                    self.text(s, x, 2.25, w, 2.4, goal, size=20, color=OR, align=CENTER)
-            elif issue:
-                self.box(s, x, 2.05, w, 1.75, WHITE, LINE, issue, size=19, color=OR if i == n - 1 else INK, spacing=1.3)
+                _, y, h = rows[2]
+                self.box(s, x, y, w, h, BEIGE, lines=fixes[i], size=17, color=OR if last else INK, spacing=1.2)
+            if fixes and heat:
+                self.box(s, x, 3.75, w, 1.3, WHITE, LINE)
+                self.text(s, x, 3.83, w, .35, f"「{heat[i]}」", size=16, color=OR, align=CENTER, spacing=1)
+                for k in range(n):
+                    bar = .2 + .13 * k
+                    self.box(s, x + .36 + k * .29, 4.95 - bar, .24, bar, OR if k <= i else LINE)
         if message and not fixes:
             self.text(s, L, 4.1, W, .8, message, size=26, align=CENTER, spacing=1)
+        return s
+
+    def benefits(self, title, items, mark):
+        """協業先向け。items: [(相手, 手伝えることの行リスト, 相手の得の行リスト)] 2つ"""
+        s = self._slide("plain", title, mark)
+        for i, (a, b, c) in enumerate(items):
+            y = 1.15 + i * 2.05
+            self.text(s, L, y, W, .5, a, size=26, color=TEAL, spacing=1)
+            self.box(s, L, y + .62, 3.6, 1.05, WHITE, LINE, b, size=20, spacing=1.25)
+            self.arrow(s, 4.38, y + 1.02, .3)
+            self.box(s, 4.85, y + .62, 4.525, 1.05, OR, lines=c, size=21, color=WHITE, spacing=1.25)
+        self.box(s, L, 3.01, W, .012, LINE)
         return s
 
     def two_images(self, title, items, mark, band=None):
